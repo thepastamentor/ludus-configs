@@ -1,0 +1,28 @@
+ludus:
+  - vm_name: "{{ range_id }}-LITTERBOX"
+    hostname: LITTERBOX
+    template: win2022-server-x64-template
+    vlan: 10
+    ip_last_octet: 10
+    ram_gb: 8
+    cpus: 4
+    windows:
+      sysprep: true
+    roles:
+      - name: professor-moody.ludus_litterbox
+        vars:
+          ludus_litterbox_host: "0.0.0.0"
+          ludus_litterbox_port: 1337
+          ludus_litterbox_disable_defender: true
+          ludus_litterbox_defender_exclusions: true
+          ludus_litterbox_install_dir: "C:\\Tools\\LitterBox"
+          ludus_litterbox_enable_static: true
+          ludus_litterbox_enable_dynamic: true
+          ludus_litterbox_enable_holygrail: true
+          ludus_litterbox_enable_doppelganger: true
+          ludus_litterbox_enable_yara: true
+          ludus_litterbox_firewall_rule: true
+          ludus_litterbox_desktop_shortcut: true
+          ludus_litterbox_analysis_timeout: 300
+          ludus_litterbox_max_file_size: 104857600
+          ludus_litterbox_debug: false
